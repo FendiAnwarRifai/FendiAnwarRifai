@@ -18,9 +18,46 @@ Frontend dibangun menggunakan **Vue 3** dan **JavaScript murni** (tanpa mengguna
 
 ---
 
-## 🛠️ Apa itu gRPC dan Kenapa Digunakan?
+## 📖 Kamus & Penjelasan Kode Golang bagi Pemula
 
-Bagi Anda yang masih bingung mengenai fungsi gRPC di project ini, berikut penjelasannya:
+Bila Anda memiliki pengetahuan pemula (0 di Golang), bagian ini akan menjelaskan simbol, kata kunci, dan paket yang digunakan.
+
+### 1. Arti Simbol & Sintaks Khusus Golang
+
+| Simbol / Sintaks | Apa Itu? | Contoh & Padanan di JavaScript |
+| :--- | :--- | :--- |
+| **`:=`** | **Short Variable Declaration**.<br>Membuat variabel baru sekaligus mengisi nilainya tanpa perlu mengetik tipe data. | Di JS: `let nama = "Budi"`<br>Di Go: `nama := "Budi"` |
+| **`!=`** | **Not Equal** (Tidak Sama Dengan). | Sama seperti di JS (`!==` atau `!=`). |
+| **`+=`** | **Addition Assignment**.<br>Menambahkan nilai baru ke variabel yang sudah ada. | Sama seperti di JS (`x += 5`). |
+| **`[]interface{}`** | **Slice of Any** (Array Dinamis).<br>Daftar yang bisa menampung data tipe apa saja (angka, teks, boolean, dll). | Di JS: `let params = []`<br>Di Go: `var params []interface{}` |
+| **`strconv.Atoi`** | **String Conversion (ASCII to Integer)**.<br>Mengubah teks angka menjadi angka asli (*integer*). | Di JS: `parseInt("10")`<br>Di Go: `strconv.Atoi("10")` |
+| **`c *fiber.Ctx`** | **Fiber Context Pointer**.<br>Objek penampung data request dari browser dan response dari server. | Di Express: Gabungan antara parameter `req` dan `res`. Tanda `*` menandakan *Pointer* (mengakses alamat memori langsung agar cepat). |
+
+---
+
+### 2. Penjelasan Paket yang Di-import (`import`)
+
+#### 📦 Paket Standar Bawaan Golang:
+- **`context`**: Digunakan untuk mengontrol durasi waktu request (timeout) agar database tidak menggantung lama jika server sibuk.
+- **`errors`**: Untuk memanipulasi pesan error (misal membuat pesan error kustom).
+- **`fmt`**: Singkatan dari *Format*. Digunakan untuk memformat tulisan atau menggabungkan string (seperti `fmt.Sprintf`).
+- **`log`**: Untuk mencetak catatan log aktivitas server ke terminal.
+- **`os`**: Singkatan dari *Operating System*. Digunakan untuk mengambil setelan dari sistem komputer (seperti file `.env` lewat `os.Getenv`).
+- **`strconv`**: Singkatan dari *String Conversion*. Berisi fungsi untuk mengubah tipe data dari/ke string.
+- **`strings`**: Kumpulan fungsi untuk mengolah string (misal mengecilkan huruf lewat `strings.ToLower`).
+- **`time`**: Untuk mendapatkan waktu sekarang (`time.Now()`) yang diisi ke kolom `created_at` atau `updated_at`.
+
+#### 📦 Paket Pihak Ketiga (Eksternal):
+- **`backend/pb`**: Hasil kompilasi gRPC internal Anda sendiri agar Fiber bisa berkomunikasi dengan gRPC Server.
+- **`github.com/gofiber/fiber/v2`**: Framework web untuk Golang (sangat mirip dengan Express.js milik Node.js).
+- **`github.com/google/uuid`**: Generator kode unik otomatis (*UUID*) untuk ID Bahan dan Menu.
+- **`github.com/jackc/pgx/v5`**: Pustaka (*driver*) untuk menghubungkan dan melakukan query SQL ke database PostgreSQL.
+- **`github.com/joho/godotenv`**: Paket untuk membaca setelan database dari file `.env`.
+- **`google.golang.org/grpc`**: Paket utama framework gRPC dari Google.
+
+---
+
+## 🛠️ Apa itu gRPC dan Kenapa Digunakan?
 
 ### 1. Analogi Perbandingan Sederhana
 - **REST API (Fiber)**: Jembatan komunikasi antara **Browser (Frontend)** dan **Server API Backend**. (Menggunakan format teks JSON).
@@ -42,6 +79,47 @@ Misalnya, saat website meminta daftar Menu Makanan (Item):
 
 ---
 
+## 📝 Panduan Menambah Tabel / Kolom Baru di Golang (Raw SQL)
+
+Di Node.js/Express, ORM bisa memetakan kolom baru secara otomatis. Namun, karena project Golang ini menggunakan query manual (**Raw SQL**) demi kecepatan performa, Anda wajib memperbarui **3 bagian** di backend jika ada kolom baru di database.
+
+### 💡 Contoh Kasus:
+Misalnya Anda ingin menambahkan kolom baru bernama **`description`** (Tipe data text/string) di tabel `tm_ingredient`.
+
+#### Langkah 1: Tambahkan di dalam `type Ingredient struct`
+Masukkan variabel baru beserta tag JSON di struct `Ingredient` di file `cmd/api/main.go`:
+```go
+type Ingredient struct {
+	UUID        uuid.UUID  `json:"uuid"`
+	Name        string     `json:"name"`
+	CauseAlergy bool       `json:"cause_alergy"`
+	Type        int        `json:"type"`
+	Status      int        `json:"status"`
+	Description string     `json:"description"` // <-- TAMBAHKAN KOLOM BARU DI SINI
+	CreatedAt   *time.Time `json:"created_at"`
+	UpdatedAt   *time.Time `json:"updated_at"`
+	DeletedAt   *time.Time `json:"deleted_at,omitempty"`
+}
+```
+
+#### Langkah 2: Perbarui Query SQL (`SELECT`)
+Cari baris query SQL terkait, lalu tambahkan kolom baru tersebut ke daftar kolom yang di-select:
+```go
+// Sebelum: SELECT uuid, name, cause_alergy...
+// Sesudah:
+query := `SELECT uuid, name, cause_alergy, type, status, description, created_at, updated_at, deleted_at FROM tm_ingredient WHERE deleted_at IS NULL`
+```
+
+#### Langkah 3: Perbarui Bagian `Scan` Data
+Tambahkan alamat variabel struct baru Anda (`&ing.Description`) di fungsi `Scan` agar datanya bisa dimasukkan dari database ke program:
+```go
+// Sebelum: err := rows.Scan(&ing.UUID, &ing.Name, ...)
+// Sesudah:
+err := rows.Scan(&ing.UUID, &ing.Name, &ing.CauseAlergy, &ing.Type, &ing.Status, &ing.Description, &ing.CreatedAt, &ing.UpdatedAt, &ing.DeletedAt)
+```
+
+---
+
 ## 🔄 Pemetaan Konsep: Express.js vs Golang Fiber
 
 Bagi Anda yang terbiasa menggunakan Express.js, berikut adalah pemetaan padanan konsepnya di Golang Fiber:
@@ -49,8 +127,8 @@ Bagi Anda yang terbiasa menggunakan Express.js, berikut adalah pemetaan padanan 
 | Konsep di Express.js | Padanan di Golang Fiber (di `cmd/api/main.go`) | Keterangan |
 | :--- | :--- | :--- |
 | **Model** (Mongoose / Sequelize) | **Struct**, contoh:<br>`type Ingredient struct { ... }` | Mendefinisikan kolom database dan tag format JSON. |
-| **Router** (`app.get(...)`) | **Fiber Router**, contoh:<br>`api.Get("/ingredients", fetchIngredients)` | Mendaftarkan path URL ke fungsi penangan (*handler*). |
-| **Controller** / **Handler** (`(req, res) => { ... }`) | **Handler Function**, contoh:<br>`func fetchIngredients(c *fiber.Ctx) error` | Mengambil input parameter, berinteraksi dengan DB, dan merespon JSON. |
+| **Router** (`app.get(...)`) | **Fiber Router**, contoh:<br>`api.Get("/ingredients", getIngredients)` | Mendaftarkan path URL ke fungsi penangan (*handler*). |
+| **Controller** / **Handler** (`(req, res) => { ... }`) | **Handler Function**, contoh:<br>`func getIngredients(c *fiber.Ctx) error` | Mengambil input parameter, berinteraksi dengan DB, dan merespon JSON. |
 | **`req.query`** (Query Params) | **`c.Query("nama_param")`** | Mengambil query parameter dari URL. |
 | **`req.params`** (URL Params) | **`c.Params("nama_param")`** | Mengambil parameter dinamis dari path URL. |
 | **`req.body`** (Request Body) | **`c.BodyParser(&dest)`** | Membaca data JSON yang dikirimkan di body request. |
