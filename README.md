@@ -18,6 +18,30 @@ Frontend dibangun menggunakan **Vue 3** dan **JavaScript murni** (tanpa mengguna
 
 ---
 
+## 🛠️ Apa itu gRPC dan Kenapa Digunakan?
+
+Bagi Anda yang masih bingung mengenai fungsi gRPC di project ini, berikut penjelasannya:
+
+### 1. Analogi Perbandingan Sederhana
+- **REST API (Fiber)**: Jembatan komunikasi antara **Browser (Frontend)** dan **Server API Backend**. (Menggunakan format teks JSON).
+- **gRPC**: Jembatan komunikasi internal super cepat antara **Server dengan Server** (Server API ke Server Relasi Database). (Menggunakan transmisi biner yang sangat efisien).
+
+### 2. Kenapa Digunakan di Sini?
+Berdasarkan persyaratan tes coding, hubungan data antar-tabel (tabel relasi `tm_item_ingredient`) wajib dikelola secara terpisah menggunakan **gRPC**.
+Oleh karena itu, backend Anda dipecah menjadi 2 server mandiri:
+1. **Fiber Server (Port 3000)**: Server utama yang melayani request dari website (frontend).
+2. **gRPC Server (Port 50051)**: Server khusus yang hanya bertugas melayani query relasi Item-Ingredient.
+
+### 3. Alur Kerja Nyata
+Misalnya, saat website meminta daftar Menu Makanan (Item):
+1. **Browser (Frontend)** memanggil Fiber Server: *"Tolong ambilkan daftar Item."*
+2. **Fiber Server (Port 3000)** mengambil data dasar Item dari database (Nama dan Harga).
+3. Karena informasi Bahan (*Ingredient*) berada di bawah naungan gRPC, Fiber Server menelpon gRPC Server: *"Bro gRPC (Port 50051), tolong carikan list ID Bahan untuk Item ini."*
+4. **gRPC Server** mencari data relasi di tabel `tm_item_ingredient` di database, lalu mengirimkan jawabannya ke Fiber Server.
+5. **Fiber Server** menyatukan info Item + Bahan tersebut, lalu mengirimkannya kembali ke Browser Anda sebagai JSON.
+
+---
+
 ## 🔄 Pemetaan Konsep: Express.js vs Golang Fiber
 
 Bagi Anda yang terbiasa menggunakan Express.js, berikut adalah pemetaan padanan konsepnya di Golang Fiber:
@@ -31,25 +55,6 @@ Bagi Anda yang terbiasa menggunakan Express.js, berikut adalah pemetaan padanan 
 | **`req.params`** (URL Params) | **`c.Params("nama_param")`** | Mengambil parameter dinamis dari path URL. |
 | **`req.body`** (Request Body) | **`c.BodyParser(&dest)`** | Membaca data JSON yang dikirimkan di body request. |
 | **`res.json(data)`** (Send JSON) | **`return c.JSON(data)`** | Mengirimkan respon berformat JSON ke browser. |
-
----
-
-## 📈 Alur Request: Saat Frontend Memanggil Backend
-
-Berikut adalah langkah demi langkah perjalanan data saat frontend melakukan hit API:
-
-1. **Frontend (Vue 3)**: Browser menembak URL REST API backend menggunakan Axios.
-   - Contoh: `axios.get('http://localhost:3000/api/items')`
-2. **REST API Entrypoint (`cmd/api/main.go`)**:
-   - Request diterima oleh server Fiber di port `3000`.
-   - Router mendeteksi path `/api/items` dan langsung meneruskannya ke fungsi handler `fetchItems(c *fiber.Ctx)`.
-3. **Database Query (REST API)**:
-   - Di dalam `fetchItems`, query SQL dijalankan ke database PostgreSQL untuk mengambil daftar menu makanan dari tabel `tm_item`.
-4. **Koneksi Internal (gRPC Client & Server)**:
-   - Untuk setiap menu makanan, Fiber Server (port `3000`) menghubungi **gRPC Server (port `50051`)** untuk mencari bahan-bahan makanan terkait pada tabel relasi (`tm_item_ingredient`).
-   - gRPC Server (`cmd/grpc/main.go`) menerima request tersebut, melakukan query cepat, lalu mengembalikan list ID bahan makanan kembali ke Fiber Server.
-5. **Response Ke Browser**:
-   - Fiber Server menyusun data menu beserta bahan-bahannya, lalu merespon browser dengan kode status HTTP `200 OK` dan data JSON lengkap.
 
 ---
 
