@@ -1,197 +1,119 @@
-# Dokumentasi Project: TableLink Backoffice Portal
+<div align="center">
 
-Selamat datang! Dokumentasi ini dibuat secara ramah pemula untuk membantu Anda memahami struktur project, hubungan antar file, dan cara menjalankannya secara mendetail.
+# Hi there, I'm Fendi Anwar Rifai 👋
 
----
+**Full-Stack Web & Mobile Developer**
 
-## 💡 Penjelasan Singkat Mengenai Teknologi yang Digunakan
+Building scalable web applications, REST/gRPC APIs, and cross-platform solutions with **Vue.js**, **Node.js**, **PostgreSQL**, and **Golang**.
 
-### 1. Backend (Golang - Super Simple & Flat)
-Backend Golang ini telah disederhanakan agar rata (*flat*) seperti Express.js. Tidak ada lagi arsitektur berlapis (Clean Architecture) yang memisahkan file secara berlebihan.
-- **Fiber Server (`cmd/api/main.go`)**: Berjalan di port `3000`. Berisi semua rute HTTP REST API, logika bisnis/validasi, dan query database PostgreSQL secara langsung dalam satu file.
-- **gRPC Server (`cmd/grpc/main.go`)**: Berjalan di port `50051`. Berisi logika internal untuk mengelola relasi bahan makanan (tabel `tm_item_ingredient`) langsung menggunakan query SQL.
+[![GitHub](https://img.shields.io/badge/GitHub-FendiAnwarRifai-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/FendiAnwarRifai)
+[![Email](https://img.shields.io/badge/Email-fendianwar36%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:fendianwar36@gmail.com)
 
-### 2. Frontend (Vue 3 + JavaScript Murni)
-Frontend dibangun menggunakan **Vue 3** dan **JavaScript murni** (tanpa menggunakan TypeScript).
-- Seluruh pemanggilan API backend dilakukan langsung menggunakan **Axios** di dalam komponen Vue (`.vue`).
-- Tidak ada file bertipe `.ts` (TypeScript) atau folder berbelit-belit untuk mempermudah Anda mempelajari kodenya secara langsung.
+</div>
 
 ---
 
-## 📖 Kamus & Penjelasan Kode Golang bagi Pemula
+## 👨‍💻 About Me
 
-Bila Anda memiliki pengetahuan pemula (0 di Golang), bagian ini akan menjelaskan simbol, kata kunci, dan paket yang digunakan.
+I am a programmer from Indonesia focused on building practical, end-to-end digital products—from responsive frontend interfaces and admin dashboards to backend APIs, database design, media processing pipelines, and Android builds.
 
-### 1. Arti Simbol & Sintaks Khusus Golang
-
-| Simbol / Sintaks | Apa Itu? | Contoh & Padanan di JavaScript |
-| :--- | :--- | :--- |
-| **`:=`** | **Short Variable Declaration**.<br>Membuat variabel baru sekaligus mengisi nilainya tanpa perlu mengetik tipe data. | Di JS: `let nama = "Budi"`<br>Di Go: `nama := "Budi"` |
-| **`!=`** | **Not Equal** (Tidak Sama Dengan). | Sama seperti di JS (`!==` atau `!=`). |
-| **`+=`** | **Addition Assignment**.<br>Menambahkan nilai baru ke variabel yang sudah ada. | Sama seperti di JS (`x += 5`). |
-| **`[]interface{}`** | **Slice of Any** (Array Dinamis).<br>Daftar yang bisa menampung data tipe apa saja (angka, teks, boolean, dll). | Di JS: `let params = []`<br>Di Go: `var params []interface{}` |
-| **`strconv.Atoi`** | **String Conversion (ASCII to Integer)**.<br>Mengubah teks angka menjadi angka asli (*integer*). | Di JS: `parseInt("10")`<br>Di Go: `strconv.Atoi("10")` |
-| **`c *fiber.Ctx`** | **Fiber Context Pointer**.<br>Objek penampung data request dari browser dan response dari server. | Di Express: Gabungan antara parameter `req` dan `res`. Tanda `*` menandakan *Pointer* (mengakses alamat memori langsung agar cepat). |
+- 🌱 **Core Focus:** Full-Stack Web Development (`Vue 3` + `Express.js` + `PostgreSQL`)
+- ⚡ **Also Building With:** `Golang` (`Fiber` & `gRPC`), `Capacitor` (Android/PWA), `Laravel`, and AI API integrations
+- 🛠️ **What I Enjoy:** Designing clean database schemas, preventing race conditions in booking/transaction flows, automating document/media pipelines (PDF, Excel, WebP, FFmpeg), and crafting smooth user experiences
 
 ---
 
-### 2. Penjelasan Paket yang Di-import (`import`)
+## 🛠️ Tech Stack & Skills
 
-#### 📦 Paket Standar Bawaan Golang:
-- **`context`**: Digunakan untuk mengontrol durasi waktu request (timeout) agar database tidak menggantung lama jika server sibuk.
-- **`errors`**: Untuk memanipulasi pesan error (misal membuat pesan error kustom).
-- **`fmt`**: Singkatan dari *Format*. Digunakan untuk memformat tulisan atau menggabungkan string (seperti `fmt.Sprintf`).
-- **`log`**: Untuk mencetak catatan log aktivitas server ke terminal.
-- **`os`**: Singkatan dari *Operating System*. Digunakan untuk mengambil setelan dari sistem komputer (seperti file `.env` lewat `os.Getenv`).
-- **`strconv`**: Singkatan dari *String Conversion*. Berisi fungsi untuk mengubah tipe data dari/ke string.
-- **`strings`**: Kumpulan fungsi untuk mengolah string (misal mengecilkan huruf lewat `strings.ToLower`).
-- **`time`**: Untuk mendapatkan waktu sekarang (`time.Now()`) yang diisi ke kolom `created_at` atau `updated_at`.
+### Frontend & Mobile
+![Vue.js](https://img.shields.io/badge/Vue.js_3-35495E?style=flat-square&logo=vuedotjs&logoColor=4FC08D)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Pinia](https://img.shields.io/badge/Pinia-FFD859?style=flat-square&logo=vuedotjs&logoColor=black)
+![Capacitor](https://img.shields.io/badge/Capacitor-119EFF?style=flat-square&logo=capacitor&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 
-#### 📦 Paket Pihak Ketiga (Eksternal):
-- **`backend/pb`**: Hasil kompilasi gRPC internal Anda sendiri agar Fiber bisa berkomunikasi dengan gRPC Server.
-- **`github.com/gofiber/fiber/v2`**: Framework web untuk Golang (sangat mirip dengan Express.js milik Node.js).
-- **`github.com/google/uuid`**: Generator kode unik otomatis (*UUID*) untuk ID Bahan dan Menu.
-- **`github.com/jackc/pgx/v5`**: Pustaka (*driver*) untuk menghubungkan dan melakukan query SQL ke database PostgreSQL.
-- **`github.com/joho/godotenv`**: Paket untuk membaca setelan database dari file `.env`.
-- **`google.golang.org/grpc`**: Paket utama framework gRPC dari Google.
+### Backend & APIs
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white)
+![Go](https://img.shields.io/badge/Golang-00ADD8?style=flat-square&logo=go&logoColor=white)
+![gRPC](https://img.shields.io/badge/gRPC-244C5A?style=flat-square&logo=google&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
+![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=flat-square&logo=swagger&logoColor=black)
 
----
+### Database, Cloud & Tools
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Sequelize](https://img.shields.io/badge/Sequelize-52B0E7?style=flat-square&logo=sequelize&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-DD2C00?style=flat-square&logo=firebase&logoColor=white)
+![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=flat-square&logo=cloudinary&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![FFmpeg](https://img.shields.io/badge/FFmpeg-007808?style=flat-square&logo=ffmpeg&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 
-## 🛠️ Apa itu gRPC dan Kenapa Digunakan?
-
-### 1. Analogi Perbandingan Sederhana
-- **REST API (Fiber)**: Jembatan komunikasi antara **Browser (Frontend)** dan **Server API Backend**. (Menggunakan format teks JSON).
-- **gRPC**: Jembatan komunikasi internal super cepat antara **Server dengan Server** (Server API ke Server Relasi Database). (Menggunakan transmisi biner yang sangat efisien).
-
-### 2. Kenapa Digunakan di Sini?
-Berdasarkan persyaratan tes coding, hubungan data antar-tabel (tabel relasi `tm_item_ingredient`) wajib dikelola secara terpisah menggunakan **gRPC**.
-Oleh karena itu, backend Anda dipecah menjadi 2 server mandiri:
-1. **Fiber Server (Port 3000)**: Server utama yang melayani request dari website (frontend).
-2. **gRPC Server (Port 50051)**: Server khusus yang hanya bertugas melayani query relasi Item-Ingredient.
-
-### 3. Alur Kerja Nyata
-Misalnya, saat website meminta daftar Menu Makanan (Item):
-1. **Browser (Frontend)** memanggil Fiber Server: *"Tolong ambilkan daftar Item."*
-2. **Fiber Server (Port 3000)** mengambil data dasar Item dari database (Nama dan Harga).
-3. Karena informasi Bahan (*Ingredient*) berada di bawah naungan gRPC, Fiber Server menelpon gRPC Server: *"Bro gRPC (Port 50051), tolong carikan list ID Bahan untuk Item ini."*
-4. **gRPC Server** mencari data relasi di tabel `tm_item_ingredient` di database, lalu mengirimkan jawabannya ke Fiber Server.
-5. **Fiber Server** menyatukan info Item + Bahan tersebut, lalu mengirimkannya kembali ke Browser Anda sebagai JSON.
+### Core Capabilities
+| Area | What I Work With |
+| :--- | :--- |
+| **Web Architecture** | SPA with Vue 3 (`<script setup>`), Pinia, Vue Router, separated Client & Admin apps |
+| **Backend & Security** | RESTful APIs (Express / Fiber), gRPC microservices, JWT auth (`httpOnly` cookies / Bearer), Zod validation, Helmet & rate limiting |
+| **Data & Transactions** | PostgreSQL (Sequelize ORM & parameterized raw SQL), row-level locking (`LOCK.UPDATE`), migrations & seeders |
+| **Files & Automation** | Automated PDF invoice generation (`PDFKit`), Excel `.xlsx` reports (`ExcelJS`), WebP image optimization (`Sharp`), video splitting (`FFmpeg`) |
+| **Integrations** | Shipping APIs (RajaOngkir, Paxel, Biteship), Push Notifications (Firebase + Capacitor), AI Image/Vision APIs (Gemini, Cloudflare Workers AI, IOPaint) |
 
 ---
 
-## 📝 Panduan Menambah Tabel / Kolom Baru di Golang (Raw SQL)
+## 🚀 Featured Projects
 
-Di Node.js/Express, ORM bisa memetakan kolom baru secara otomatis. Namun, karena project Golang ini menggunakan query manual (**Raw SQL**) demi kecepatan performa, Anda wajib memperbarui **3 bagian** di backend jika ada kolom baru di database.
+### 1. 📸 Photography Booking System
+Multi-category photography session booking platform with separate **Client Site** and **Admin Panel** connected to a centralized REST API.
+- **Repositories:** [Client](https://github.com/FendiAnwarRifai/booking-fg-client) · [Admin](https://github.com/FendiAnwarRifai/booking-fg-admin) · [Backend](https://github.com/FendiAnwarRifai/booking-fg-backend)
+- **Tech Stack:** `Vue 3` · `Pinia` · `Tailwind CSS` · `Express.js` · `PostgreSQL` · `Sequelize` · `PDFKit` · `ExcelJS` · `Sharp` · `Cloudinary`
+- **Highlights:**
+  - Dynamic **Form Builder** & tiered pricing packages per category (`EVENT_SLOT` and `DATE_LOCATION` modes)
+  - Auto-generated time slots & transactional row-level locking to prevent double bookings
+  - QRIS / OTS payment verification, auto-WebP uploads, custom PDF invoices with live preview, email delivery, and multi-sheet `.xlsx` exports
 
-### 💡 Contoh Kasus:
-Misalnya Anda ingin menambahkan kolom baru bernama **`description`** (Tipe data text/string) di tabel `tm_ingredient`.
+### 2. 👘 Cinereous Cosrent — Costume Rental Platform
+End-to-end costume rental web & Android application suite (`client`, `admin`, `backend`, `android`).
+- **Tech Stack:** `Vue 3` · `Tailwind CSS` · `Capacitor` · `PWA` · `Express.js` · `PostgreSQL` · `Supabase` · `Firebase` · `Swagger`
+- **Highlights:**
+  - Cross-platform Android & PWA client/admin apps with Firebase push notifications
+  - Integrated Indonesian shipping & courier APIs (**RajaOngkir**, **Paxel**, **Biteship**)
+  - Full transaction management, add-ons & size masters, Swagger API docs, and Excel reporting
 
-#### Langkah 1: Tambahkan di dalam `type Ingredient struct`
-Masukkan variabel baru beserta tag JSON di struct `Ingredient` di file `cmd/api/main.go`:
-```go
-type Ingredient struct {
-	UUID        uuid.UUID  `json:"uuid"`
-	Name        string     `json:"name"`
-	CauseAlergy bool       `json:"cause_alergy"`
-	Type        int        `json:"type"`
-	Status      int        `json:"status"`
-	Description string     `json:"description"` // <-- TAMBAHKAN KOLOM BARU DI SINI
-	CreatedAt   *time.Time `json:"created_at"`
-	UpdatedAt   *time.Time `json:"updated_at"`
-	DeletedAt   *time.Time `json:"deleted_at,omitempty"`
-}
-```
+### 3. ✨ CleanBG Studio — AI Photo Background Distraction Remover
+Web studio for removing unwanted background objects from photos using configurable AI providers.
+- **Tech Stack:** `Vue 3` · `Tailwind CSS` · `Express.js` · `Google Gemini API` · `IOPaint (LaMa)` · `Cloudflare Workers AI` · `JSZip`
+- **Highlights:**
+  - Multi-provider AI routing via `.env` (`iopaint`, `cloudflare`, `huggingface`, `gemini`)
+  - Interactive brush masking, auto-masking with Gemini Vision, batch processing with error isolation, before/after comparison slider, and ZIP download
 
-#### Langkah 2: Perbarui Query SQL (`SELECT`)
-Cari baris query SQL terkait, lalu tambahkan kolom baru tersebut ke daftar kolom yang di-select:
-```go
-// Sebelum: SELECT uuid, name, cause_alergy...
-// Sesudah:
-query := `SELECT uuid, name, cause_alergy, type, status, description, created_at, updated_at, deleted_at FROM tm_ingredient WHERE deleted_at IS NULL`
-```
+### 4. 🎬 VideoHub — Video Catalog & Admin CMS
+Public video catalog with screenshot galleries and an authenticated admin panel for media management.
+- **Tech Stack:** `Vue 3` · `Tailwind CSS` · `Express.js` · `PostgreSQL (pg)` · `JWT (httpOnly)` · `Zod` · `Sharp` · `Cloudinary`
+- **Highlights:**
+  - Transactional video & category CRUD using parameterized raw SQL queries
+  - Automated image optimization with `Sharp` and cloud storage integration
 
-#### Langkah 3: Perbarui Bagian `Scan` Data
-Tambahkan alamat variabel struct baru Anda (`&ing.Description`) di fungsi `Scan` agar datanya bisa dimasukkan dari database ke program:
-```go
-// Sebelum: err := rows.Scan(&ing.UUID, &ing.Name, ...)
-// Sesudah:
-err := rows.Scan(&ing.UUID, &ing.Name, &ing.CauseAlergy, &ing.Type, &ing.Status, &ing.Description, &ing.CreatedAt, &ing.UpdatedAt, &ing.DeletedAt)
-```
+### 5. 🍽️ TableLink Backoffice Portal
+Full-stack restaurant menu & ingredient portal built with a dual-server Go backend architecture.
+- **Tech Stack:** `Golang` · `Fiber` · `gRPC` · `PostgreSQL (pgx)` · `Vue 3` · `Tailwind CSS`
+- **Highlights:**
+  - HTTP REST API server (`Go Fiber`) communicating with an internal `gRPC` microservice for item-ingredient relational data
 
----
-
-## 🔄 Pemetaan Konsep: Express.js vs Golang Fiber
-
-Bagi Anda yang terbiasa menggunakan Express.js, berikut adalah pemetaan padanan konsepnya di Golang Fiber:
-
-| Konsep di Express.js | Padanan di Golang Fiber (di `cmd/api/main.go`) | Keterangan |
-| :--- | :--- | :--- |
-| **Model** (Mongoose / Sequelize) | **Struct**, contoh:<br>`type Ingredient struct { ... }` | Mendefinisikan kolom database dan tag format JSON. |
-| **Router** (`app.get(...)`) | **Fiber Router**, contoh:<br>`api.Get("/ingredients", getIngredients)` | Mendaftarkan path URL ke fungsi penangan (*handler*). |
-| **Controller** / **Handler** (`(req, res) => { ... }`) | **Handler Function**, contoh:<br>`func getIngredients(c *fiber.Ctx) error` | Mengambil input parameter, berinteraksi dengan DB, dan merespon JSON. |
-| **`req.query`** (Query Params) | **`c.Query("nama_param")`** | Mengambil query parameter dari URL. |
-| **`req.params`** (URL Params) | **`c.Params("nama_param")`** | Mengambil parameter dinamis dari path URL. |
-| **`req.body`** (Request Body) | **`c.BodyParser(&dest)`** | Membaca data JSON yang dikirimkan di body request. |
-| **`res.json(data)`** (Send JSON) | **`return c.JSON(data)`** | Mengirimkan respon berformat JSON ke browser. |
+### 6. 🧰 Additional Projects & Utilities
+- **POS System (`POS-Vue-3`)** — Point of Sale web application built with `Vue 3`, `Pinia`, `Express.js`, and `PostgreSQL`.
+- **Porto FG** — Multi-level photography portfolio gallery with dynamic Bento/Regular layouts, lightbox viewer, and automated WebP conversion.
+- **IG Media Downloader & Video Splitter** — Media extraction & processing utilities using `Express`, `Cheerio`, `Archiver`, and `FFmpeg`.
 
 ---
 
-## 📁 Struktur Folder dan Kegunaan File
+## 📫 Let's Connect
 
-### 📂 Bagian Backend (`/backend`)
-Sangat ringkas dan mudah dipahami:
+If you'd like to collaborate, discuss a project, or just say hi, feel free to reach out!
 
-- **`proto/relation.proto`**: Tempat mendefinisikan kontrak data gRPC.
-- **`pb/`**: Folder hasil kompilasi file proto.
-- **`cmd/grpc/main.go`**: Seluruh server gRPC dan query database relasi dikumpulkan di file tunggal ini.
-- **`cmd/api/main.go`**: Seluruh server REST API Fiber, validasi keunikan nama, dan query database CRUD diletakkan di file tunggal ini.
-- **`.env`**: File konfigurasi database PostgreSQL dan port server.
-
----
-
-### 📂 Bagian Frontend (`/frontend`)
-Menggunakan struktur Vue 3 standar yang sangat ringkas:
-
-- **`src/presentation/views/`** (Tampilan Utama):
-  - `IngredientsView.vue`: Halaman bahan makanan.
-  - `ItemsView.vue`: Halaman menu item.
-- **`src/App.vue`**: Layout utama web (sidebar).
-- **`src/main.js`**: Pintu masuk utama Vue.
-- **`src/style.css`**: Pengaturan tema warna gelap (*dark mode*) dan TailwindCSS.
-
----
-
-## 🚀 Cara Menjalankan Project
-
-### Langkah 1: Setup Database
-1. Pastikan PostgreSQL di Laragon Anda menyala.
-2. Buat database baru bernama `testdb` (sesuai isi file `.env`).
-3. Import file [tablelink-test.sql](file:///d:/Project%20APP/TES/tablelink-test.sql) ke dalam database `testdb` tersebut.
-
-### Langkah 2: Jalankan gRPC Server (Backend)
-1. Buka terminal baru, masuk ke folder `/backend`.
-2. Jalankan perintah:
-   ```bash
-   go run cmd/grpc/main.go
-   ```
-3. Server gRPC akan berjalan di port `50051`.
-
-### Langkah 3: Jalankan HTTP REST Server (Backend)
-1. Buka terminal baru lagi, masuk ke folder `/backend`.
-2. Jalankan perintah:
-   ```bash
-   go run cmd/api/main.go
-   ```
-3. Server REST API akan berjalan di port `3000`.
-
-### Langkah 4: Jalankan Website Vue 3 (Frontend)
-1. Buka terminal baru, masuk ke folder `/frontend`.
-2. Install modul pendukung:
-   ```bash
-   npm install
-   ```
-3. Jalankan server website:
-   ```bash
-   npm run dev
-   ```
-4. Buka tautan `http://localhost:5173/` di browser Anda.
+- 💼 **GitHub:** [github.com/FendiAnwarRifai](https://github.com/FendiAnwarRifai)
+- 📧 **Email:** [fendianwar36@gmail.com](mailto:fendianwar36@gmail.com)
